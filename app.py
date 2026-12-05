@@ -46,13 +46,19 @@ div.stButton>button {border-radius:9px;font-weight:600;}
 @media(max-width:700px){.ipi-hero{padding:12px 14px}.ipi-hero h2{font-size:20px}.ipi-hero p{font-size:12px}.ipi-pills{gap:5px}.ipi-pill{font-size:10px;padding:4px 7px}.ipi-name{font-size:21px}.ipi-header img{width:58px;height:58px}.ipi-divider{display:none}.ipi-tagline{font-size:12px}.ipi-hero h2{font-size:25px}}
 </style>
 """, unsafe_allow_html=True)
-st.markdown(f"""
-<div class="ipi-header">
-  <img src="data:image/svg+xml;base64,{LOGO_DATA}" alt="India Power Intelligence logo"/>
-  <div><div class="ipi-name">India Power Intelligence</div><div class="ipi-tagline">Data&nbsp; • &nbsp;Insights&nbsp; • &nbsp;Opportunities</div></div>
-  <div class="ipi-flag">🇮🇳</div>
-</div>
-""", unsafe_allow_html=True)
+header_col, refresh_col = st.columns([5.2, 1.35], vertical_alignment="center")
+with header_col:
+    st.markdown(f"""
+    <div class="ipi-header">
+      <img src="data:image/svg+xml;base64,{LOGO_DATA}" alt="India Power Intelligence logo"/>
+      <div><div class="ipi-name">India Power Intelligence</div><div class="ipi-tagline">Data&nbsp; • &nbsp;Insights&nbsp; • &nbsp;Opportunities</div></div>
+      <div class="ipi-flag">🇮🇳</div>
+    </div>
+    """, unsafe_allow_html=True)
+with refresh_col:
+    if st.button("↻ Refresh data", key="top_refresh", use_container_width=True, help="Reload the latest collected financial, market and capacity data"):
+        st.cache_data.clear()
+        st.rerun()
 
 @st.cache_data(ttl=300)
 def load_data():
@@ -80,10 +86,6 @@ df = load_data()
 log = load_log()
 cap = load_capacity()
 registry = load_capacity_registry()
-
-if st.button("Refresh dashboard data"):
-    st.cache_data.clear()
-    st.rerun()
 
 st.caption("Listed Indian power, generation, renewables, T&D, EPC and equipment peer tracker")
 

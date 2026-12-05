@@ -1,4 +1,33 @@
 {
-  "status": "Not run yet",
+  "discovered_at": "2026-12-05T14:09:11.802591+00:00",
+  "sources_checked": 11,
+  "new_documents": 50,
+  "errors": [
+    {
+      "company": "Adani Power",
+      "url": "https://www.adanipower.com/investors",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "company": "JSW Energy",
+      "url": "https://www.jswenergy.in/investors",
+      "error": "HTTP Error 404: Not Found"
+    },
+    {
+      "company": "Torrent Power",
+      "url": "https://www.torrentpower.com/investors",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "company": "NLC India",
+      "url": "https://www.nlcindia.in/new_website/investors.html",
+      "error": "<urlopen error timed out>"
+    },
+    {
+      "company": "NTPC Green Energy",
+      "url": "https://www.ngel.in/investors",
+      "error": "HTTP Error 404: Not Found"
+    }
+  ],
   "policy": "Discovery only. No MW is extracted or verified automatically."
 }

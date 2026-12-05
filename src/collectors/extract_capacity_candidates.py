@@ -58,6 +58,12 @@ def infer_scope(text):
 
 def infer_date(text, title):
     t=" ".join([title or "", text or ""])
+    # Annual-report FY titles imply the financial year-end, recorded as title-derived.
+    fy=re.search(r"(?i)annual\\s+report.*?\\b(20\\d{2})[-–](\\d{2})\\b", title or "")
+    if fy:
+        start=int(fy.group(1)); end=int(fy.group(2))
+        year=start+1 if end==(start+1)%100 else (2000+end)
+        return f"{year:04d}-03-31"
     patterns=[
       r"\b(\d{1,2})[ ./-](Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)[a-z]*[ ,./-]+(20\d{2})\b",
       r"\b(\d{1,2})[./-](\d{1,2})[./-](20\d{2})\b",
@@ -174,12 +180,28 @@ def main():
                 # Table-first extraction: require an issuer label or a clear issuer-owned capacity heading.
                 for row_text,header in table_rows:
                     combined=(header+" | "+row_text).strip(" |")
-                    if not TERMS.search(combined): continue
-                    issuer=issuer_match(row_text,doc.get("company","")) or issuer_match(header,doc.get("company",""))
-                    owned=bool(re.search(r"(?i)our (?:installed )?capacity|group installed capacity|installed capacity of (?:the )?(?:company|group)",combined))
+                    if not TERMS.search(row_text): continue
+                    # Attribute only from this row or an explicit issuer-owned capacity label.
+                    issuer=issuer_match(row_text,doc.get("company",""))
+                    owned=bool(re.search(r"(?i)our (?:installed )?capacity|group installed capacity|installed capacity of (?:the )?(?:company|group)",row_text))
                     if not (issuer or owned): continue
-                    for m in PATTERN.finditer(row_text):
+                    # Ignore movement/addition rows: they are not the current installed-capacity stock.
+                    if re.search(r"(?i)capacity\\s+(?:added|addition|additions|increase|increased|growth)|increase\\s+in\\s+capacity",row_text):
+                        continue
+                    label=row_text[:PATTERN.search(row_text).start()] if PATTERN.search(row_text) else row_text
+                    is_stock=bool(re.search(r"(?i)installed capacity|operational capacity|capacity in operation|under construction|under implementation|commissioned capacity",label))
+                    if not is_stock: continue
+                    matches=list(PATTERN.finditer(row_text))
+                    # Stock rows with current/prior/change columns: retain current-period value only.
+                    if re.search(r"(?i)installed capacity",label) and matches:
+                        matches=matches[:1]
+                    elif re.search(r"(?i)under construction|under implementation",label) and matches:
+                        matches=matches[:1]
+                    for m in matches:
                         candidate=make_row(doc,url,page_no,combined,*m.groups(),"pdf_table",now)
+                        candidate["candidate_stage"]=classify_stage(row_text)
+                        candidate["capacity_scope"]=infer_scope(row_text)
+                        candidate["reporting_date"]=infer_date(row_text,doc.get("document_title",""))
                         status,score,reason=qc(candidate); candidate.update(qc_status=status,qc_score=score,qc_reason=reason)
                         key=(url,str(page_no),str(candidate["candidate_mw"]),candidate["matched_text"])
                         if key not in seen: added.append(candidate); rows.append(candidate); seen.add(key)

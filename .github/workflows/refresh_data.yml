@@ -1,5 +1,10 @@
 name: Refresh power-sector data
 on:
+  push:
+    branches: [main]
+    paths:
+      - "src/collectors/extract_capacity_candidates.py"
+      - ".github/workflows/refresh_data.yml"
   workflow_dispatch:
   schedule:
     - cron: "25 2 * * 1-5"

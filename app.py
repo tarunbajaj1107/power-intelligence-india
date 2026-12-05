@@ -12,6 +12,8 @@ DATA = ROOT / "data" / "companies.csv"
 LOG = ROOT / "data" / "refresh_log.json"
 HISTORY = ROOT / "data" / "observations.csv"
 CAPACITY = ROOT / "data" / "capacity_observations.csv"
+CAPACITY_REGISTRY = ROOT / "data" / "capacity_source_registry.csv"
+CAPACITY_LOG = ROOT / "data" / "capacity_discovery_log.json"
 
 @st.cache_data(ttl=300)
 def load_data():
@@ -24,6 +26,12 @@ def load_log():
     return {}
 
 @st.cache_data(ttl=300)
+def load_capacity_registry():
+    if CAPACITY_REGISTRY.exists():
+        return pd.read_csv(CAPACITY_REGISTRY)
+    return pd.DataFrame(columns=["company", "symbol", "source_page", "document_title", "document_url", "discovered_at", "review_status", "notes"])
+
+@st.cache_data(ttl=300)
 def load_capacity():
     if CAPACITY.exists():
         return pd.read_csv(CAPACITY)
@@ -32,6 +40,7 @@ def load_capacity():
 df = load_data()
 log = load_log()
 cap = load_capacity()
+registry = load_capacity_registry()
 
 if st.button("Refresh dashboard data"):
     st.cache_data.clear()
@@ -70,7 +79,7 @@ else:
     df["gross_operational_mw"] = pd.NA
     df["capacity_as_of"] = pd.NA
 
-pages = ["Market overview", "Capacity tracker", "Company comparison", "Company directory", "Data history", "Methodology"]
+pages = ["Market overview", "Capacity tracker", "Disclosure inbox", "Company comparison", "Company directory", "Data history", "Methodology"]
 page = st.sidebar.radio("Workspace", pages)
 
 numeric_fields = ["gross_operational_mw", "net_sales_cr", "ebitda_cr", "pat_cr", "gross_debt_cr", "net_debt_cr", "net_debt_ebitda", "market_cap_cr"]
@@ -112,6 +121,23 @@ elif page == "Capacity tracker":
         st.download_button("Download verified capacity records", verified.to_csv(index=False), "verified_capacity.csv", "text/csv")
     else:
         st.info("No capacity records are marked Verified yet. No estimated or invented MW figures are displayed.")
+
+elif page == "Disclosure inbox":
+    st.subheader("New capacity disclosures found")
+    st.caption("The scheduled collector scans configured company investor-relations pages for reports and presentations. Discovered links remain Pending until capacity, stage, reporting date and source page are reviewed.")
+    if not registry.empty:
+        if "discovered_at" in registry.columns:
+            registry = registry.sort_values("discovered_at", ascending=False)
+        st.dataframe(registry, use_container_width=True, hide_index=True, column_config={"document_url": st.column_config.LinkColumn("Document", display_text="Open document"), "source_page": st.column_config.LinkColumn("Company IR page", display_text="Open IR page")})
+        st.download_button("Download disclosure inbox", registry.to_csv(index=False), "capacity_source_registry.csv", "text/csv")
+    else:
+        st.info("No documents discovered yet. The inbox will populate after the next successful scheduled or manual GitHub Actions run.")
+    if CAPACITY_LOG.exists():
+        try:
+            discovery_log = json.loads(CAPACITY_LOG.read_text())
+            st.json(discovery_log)
+        except Exception:
+            st.caption("Discovery log is not readable yet.")
 
 elif page == "Company comparison":
     st.subheader("Peer comparison")

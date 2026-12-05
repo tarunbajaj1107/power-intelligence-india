@@ -1,4 +1,5 @@
 import json
+import base64
 from datetime import datetime
 from pathlib import Path
 
@@ -6,7 +7,7 @@ import pandas as pd
 import plotly.express as px
 import streamlit as st
 
-st.set_page_config(page_title="India Power Intelligence", page_icon="⚡", layout="wide")
+st.set_page_config(page_title="India Power Intelligence", page_icon="assets/power_logo.svg", layout="wide")
 ROOT = Path(__file__).parent
 DATA = ROOT / "data" / "companies.csv"
 LOG = ROOT / "data" / "refresh_log.json"
@@ -16,6 +17,42 @@ CAPACITY_REGISTRY = ROOT / "data" / "capacity_source_registry.csv"
 CAPACITY_LOG = ROOT / "data" / "capacity_discovery_log.json"
 CAPACITY_CANDIDATES = ROOT / "data" / "capacity_candidates.csv"
 CAPACITY_EXTRACTION_LOG = ROOT / "data" / "capacity_extraction_log.json"
+
+LOGO_DATA = base64.b64encode((ROOT / "assets" / "power_logo.svg").read_bytes()).decode("utf-8")
+st.markdown("""
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+html, body, [class*="css"] {font-family: Inter, sans-serif;}
+.stApp {background: #f5f8fc;}
+.block-container {padding-top: 1.2rem; padding-bottom: 2rem; max-width: 1500px;}
+[data-testid="stSidebar"] {background: linear-gradient(180deg,#f8fbff 0%,#edf3fa 100%); border-right:1px solid #dbe5f1;}
+[data-testid="stSidebar"] [data-testid="stRadio"] label {font-weight:600;}
+[data-testid="stMetric"] {background:#fff; border:1px solid #e2eaf4; padding:16px 18px; border-radius:14px; box-shadow:0 3px 12px rgba(18,59,104,.05);}
+[data-testid="stDataFrame"], [data-testid="stTable"] {border:1px solid #e1e9f3; border-radius:12px; overflow:hidden;}
+h1,h2,h3 {color:#102f56;}
+.ipi-header {display:flex;align-items:center;gap:18px;background:#fff;border-bottom:4px solid #2386df;padding:10px 20px;border-radius:16px;margin:0 0 22px 0;box-shadow:0 4px 18px rgba(17,54,94,.07);}
+.ipi-header img {width:82px;height:82px;object-fit:contain;}
+.ipi-name {font-size:30px;font-weight:800;letter-spacing:-.7px;color:#12365f;line-height:1.15;}
+.ipi-tagline {font-size:15px;font-style:italic;color:#385879;margin-top:5px;letter-spacing:.2px;}
+.ipi-divider {height:48px;border-left:2px solid #d6e0ec;margin:0 4px;}
+.ipi-flag {margin-left:auto;font-size:27px;}
+.ipi-hero {position:relative;overflow:hidden;border-radius:16px;padding:30px 34px;color:#fff;background:linear-gradient(105deg,#0c3b70 0%,#155a99 52%,#173c62 100%);box-shadow:0 8px 24px rgba(13,54,96,.15);margin:0 0 24px 0;}
+.ipi-hero h2 {color:#fff;font-size:34px;margin:0 0 5px 0;font-weight:800;}
+.ipi-hero p {color:#e9f3ff;font-size:18px;margin:0 0 18px 0;}
+.ipi-pills {display:flex;gap:10px;flex-wrap:wrap;}
+.ipi-pill {background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:30px;padding:7px 13px;font-size:13px;font-weight:600;}
+.ipi-section {background:#fff;border:1px solid #e1eaf4;border-radius:13px;padding:13px 17px;margin:18px 0 10px 0;font-size:20px;font-weight:750;color:#132f52;}
+div.stButton>button {border-radius:9px;font-weight:600;}
+@media(max-width:700px){.ipi-name{font-size:21px}.ipi-header img{width:58px;height:58px}.ipi-divider{display:none}.ipi-tagline{font-size:12px}.ipi-hero h2{font-size:25px}}
+</style>
+""", unsafe_allow_html=True)
+st.markdown(f"""
+<div class="ipi-header">
+  <img src="data:image/svg+xml;base64,{LOGO_DATA}" alt="India Power Intelligence logo"/>
+  <div><div class="ipi-name">India Power Intelligence</div><div class="ipi-tagline">Data&nbsp; • &nbsp;Insights&nbsp; • &nbsp;Opportunities</div></div>
+  <div class="ipi-flag">🇮🇳</div>
+</div>
+""", unsafe_allow_html=True)
 
 @st.cache_data(ttl=300)
 def load_data():
@@ -48,7 +85,6 @@ if st.button("Refresh dashboard data"):
     st.cache_data.clear()
     st.rerun()
 
-st.title("⚡ India Power Intelligence")
 st.caption("Listed Indian power, generation, renewables, T&D, EPC and equipment peer tracker")
 
 if log.get("refreshed_at"):
@@ -90,13 +126,24 @@ for col in numeric_fields:
         df[col] = pd.to_numeric(df[col], errors="coerce")
 
 if page == "Market overview":
-    st.subheader("Market overview")
+    st.markdown("""
+    <div class="ipi-hero">
+      <h2>India Power Intelligence</h2>
+      <p>Real-time insights into India's power sector</p>
+      <div class="ipi-pills">
+        <span class="ipi-pill">✓ Installed Capacity</span>
+        <span class="ipi-pill">✓ Financial Performance</span>
+        <span class="ipi-pill">✓ Market Trends</span>
+        <span class="ipi-pill">✓ Investment Research</span>
+      </div>
+    </div>
+    <div class="ipi-section">⚡ &nbsp; Latest Financial and Market Snapshot</div>
+    """, unsafe_allow_html=True)
     c1, c2, c3, c4 = st.columns(4)
     c1.metric("Companies", len(df))
     c2.metric("With financial data", int(df["net_sales_cr"].notna().sum()))
     c3.metric("With market cap", int(df["market_cap_cr"].notna().sum()))
     c4.metric("With verified capacity", int(df["gross_operational_mw"].notna().sum()))
-    st.subheader("Latest financial and market snapshot")
     show_cols = ["company", "segment", "gross_operational_mw", "capacity_as_of", "net_sales_cr", "ebitda_cr", "pat_cr", "net_debt_cr", "net_debt_ebitda", "market_cap_cr", "data_status"]
     st.dataframe(df[[c for c in show_cols if c in df.columns]], use_container_width=True, hide_index=True)
     ready = df.dropna(subset=["market_cap_cr"])

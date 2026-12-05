@@ -1,18 +1,23 @@
 {
-  "extracted_at": "2026-12-05T14:18:20.360922+00:00",
+  "extracted_at": "2026-12-05T14:25:31.437609+00:00",
   "documents_attempted": 3,
-  "new_candidates": 0,
+  "new_candidates": 322,
+  "ocr_candidates": 0,
+  "stale_links_removed": 1,
+  "stale_urls": [
+    "https://sjvn.nic.in/index.php/sites/default/files/2026-08/FINAL%20SJVN%20Annual%20Report%20%281-252%29_04.08.26%20PDF%20%28Compressed%29.pdf"
+  ],
   "errors": [
-    {
-      "company": "NTPC",
-      "url": "https://ntpc.co.in/sites/default/files/annual-report/complete-reports/Annual%20Report%202025-26%20%283%29.pdf",
-      "error": "PDF exceeds 25 MB safety limit"
-    },
     {
       "company": "SJVN",
       "url": "https://sjvn.nic.in/index.php/sites/default/files/2026-08/FINAL%20SJVN%20Annual%20Report%20%281-252%29_04.08.26%20PDF%20%28Compressed%29.pdf",
-      "error": "HTTP Error 404: Not Found"
+      "error": "HTTP 404: Not Found"
     }
   ],
-  "policy": "Text snippets are unverified candidates. Never automatically promote to verified capacity."
+  "limits": {
+    "max_pdf_mb": 100,
+    "max_ocr_pages_per_pdf": 100,
+    "ocr_dpi": 180
+  },
+  "policy": "Candidates are unverified snippets. Never automatically promote to verified capacity."
 }

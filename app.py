@@ -134,11 +134,38 @@ if page == "Market overview":
     </div>
     <div class="ipi-section">⚡ &nbsp; Latest Financial and Market Snapshot</div>
     """, unsafe_allow_html=True)
-    c1, c2, c3, c4 = st.columns(4)
-    c1.metric("Companies", len(df))
-    c2.metric("With financial data", int(df["net_sales_cr"].notna().sum()))
-    c3.metric("With market cap", int(df["market_cap_cr"].notna().sum()))
-    c4.metric("With verified capacity", int(df["gross_operational_mw"].notna().sum()))
+    # Compact horizontal KPI strip: keep all four figures on one short row.
+    st.markdown("""
+    <style>
+    div[data-testid="stHorizontalBlock"]:has(.ipi-kpi-anchor) {gap:8px; align-items:stretch;}
+    .ipi-kpi-anchor {display:none;}
+    div[data-testid="stHorizontalBlock"]:has(.ipi-kpi-anchor) [data-testid="stMetric"] {
+        padding:8px 12px; min-height:66px; border-radius:10px;
+        box-shadow:none; display:flex; flex-direction:row; align-items:center; gap:10px;
+    }
+    div[data-testid="stHorizontalBlock"]:has(.ipi-kpi-anchor) [data-testid="stMetricLabel"] {
+        font-size:12px; margin:0; white-space:nowrap;
+    }
+    div[data-testid="stHorizontalBlock"]:has(.ipi-kpi-anchor) [data-testid="stMetricValue"] {
+        font-size:24px; line-height:1; margin:0;
+    }
+    @media(max-width:700px) {
+      div[data-testid="stHorizontalBlock"]:has(.ipi-kpi-anchor) [data-testid="stMetric"] {padding:6px 7px; gap:5px;}
+      div[data-testid="stHorizontalBlock"]:has(.ipi-kpi-anchor) [data-testid="stMetricLabel"] {font-size:10px; white-space:normal;}
+      div[data-testid="stHorizontalBlock"]:has(.ipi-kpi-anchor) [data-testid="stMetricValue"] {font-size:19px;}
+    }
+    </style>
+    """, unsafe_allow_html=True)
+    k1, k2, k3, k4 = st.columns([1, 1.25, 1.1, 1.35], gap="small")
+    with k1:
+        st.markdown('<span class="ipi-kpi-anchor"></span>', unsafe_allow_html=True)
+        st.metric("Companies", len(df))
+    with k2:
+        st.metric("With financial data", int(df["net_sales_cr"].notna().sum()))
+    with k3:
+        st.metric("With market cap", int(df["market_cap_cr"].notna().sum()))
+    with k4:
+        st.metric("With verified capacity", int(df["gross_operational_mw"].notna().sum()))
     show_cols = ["company", "segment", "gross_operational_mw", "capacity_as_of", "net_sales_cr", "ebitda_cr", "pat_cr", "net_debt_cr", "net_debt_ebitda", "market_cap_cr", "data_status"]
     st.dataframe(df[[c for c in show_cols if c in df.columns]], use_container_width=True, hide_index=True)
     ready = df.dropna(subset=["market_cap_cr"])

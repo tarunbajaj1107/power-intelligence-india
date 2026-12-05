@@ -28,7 +28,7 @@ jobs:
         run: python src/collectors/refresh_data.py
       - name: Discover new official capacity disclosures
         run: python src/collectors/discover_capacity_sources.py
-      - name: Extract capacity candidates from PDFs (text + OCR)
+      - name: Extract capacity candidates from PDFs (tables + text + OCR)
         run: python src/collectors/extract_capacity_candidates.py
       - name: Commit refreshed data and disclosure registry
         run: |

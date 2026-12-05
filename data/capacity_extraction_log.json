@@ -1,10 +1,11 @@
 {
-  "extracted_at": "2026-12-05T14:34:27.306649+00:00",
+  "extracted_at": "2026-12-05T14:45:49.798589+00:00",
   "documents_attempted": 3,
-  "new_candidates": 0,
-  "total_candidates": 322,
-  "review_queue": 90,
-  "filtered_candidates": 232,
+  "new_candidates": 16,
+  "total_candidates": 338,
+  "review_queue": 109,
+  "filtered_candidates": 229,
+  "new_table_candidates": 16,
   "new_ocr_candidates": 0,
   "stale_links_removed": 1,
   "stale_urls": [
@@ -18,13 +19,12 @@
     }
   ],
   "quality_controls": [
-    "exclude national/all-India statistics",
-    "exclude projections, targets and scenarios",
-    "exclude bids/tenders",
-    "flag implausible MW values",
-    "require issuer attribution in local snippet",
-    "flag unclear capacity stage",
-    "deduplicate by source/page/value/snippet"
+    "table-row extraction with issuer attribution",
+    "national terms only filter absent issuer-specific evidence",
+    "exclude projections, targets and bids",
+    "infer scope and reporting date where explicit",
+    "flag unclear stage",
+    "no automatic promotion to verified"
   ],
   "limits": {
     "max_pdf_mb": 100,

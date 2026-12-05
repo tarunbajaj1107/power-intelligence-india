@@ -14,6 +14,8 @@ HISTORY = ROOT / "data" / "observations.csv"
 CAPACITY = ROOT / "data" / "capacity_observations.csv"
 CAPACITY_REGISTRY = ROOT / "data" / "capacity_source_registry.csv"
 CAPACITY_LOG = ROOT / "data" / "capacity_discovery_log.json"
+CAPACITY_CANDIDATES = ROOT / "data" / "capacity_candidates.csv"
+CAPACITY_EXTRACTION_LOG = ROOT / "data" / "capacity_extraction_log.json"
 
 @st.cache_data(ttl=300)
 def load_data():
@@ -79,7 +81,7 @@ else:
     df["gross_operational_mw"] = pd.NA
     df["capacity_as_of"] = pd.NA
 
-pages = ["Market overview", "Capacity tracker", "Disclosure inbox", "Company comparison", "Company directory", "Data history", "Methodology"]
+pages = ["Market overview", "Capacity tracker", "Disclosure inbox", "PDF extraction candidates", "Company comparison", "Company directory", "Data history", "Methodology"]
 page = st.sidebar.radio("Workspace", pages)
 
 numeric_fields = ["gross_operational_mw", "net_sales_cr", "ebitda_cr", "pat_cr", "gross_debt_cr", "net_debt_cr", "net_debt_ebitda", "market_cap_cr"]
@@ -139,7 +141,7 @@ elif page == "Disclosure inbox":
         except Exception:
             st.caption("Discovery log is not readable yet.")
 
-elif page == "Company comparison":
+elif page == "PDF extraction candidates":\n    st.subheader("PDF-extracted capacity candidates")\n    st.caption("Automatically extracted snippets with PDF page references. These are not verified capacity figures and are excluded from all peer totals.")\n    if CAPACITY_CANDIDATES.exists():\n        candidates = pd.read_csv(CAPACITY_CANDIDATES)\n        if not candidates.empty:\n            st.metric("Pending candidate snippets", len(candidates))\n            st.dataframe(candidates, use_container_width=True, hide_index=True, column_config={"document_url": st.column_config.LinkColumn("Source PDF", display_text="Open PDF")})\n            st.download_button("Download candidate review file", candidates.to_csv(index=False), "capacity_candidates.csv", "text/csv")\n        else:\n            st.info("No capacity-related text snippets have been extracted yet.")\n    else:\n        st.info("Candidate extraction file will be created after the next successful workflow run.")\n    if CAPACITY_EXTRACTION_LOG.exists():\n        st.json(json.loads(CAPACITY_EXTRACTION_LOG.read_text()))\n\nelif page == "Company comparison":
     st.subheader("Peer comparison")
     names = st.multiselect("Select companies", df["company"].tolist(), default=df["company"].head(min(5, len(df))).tolist())
     metric = st.selectbox("Metric", numeric_fields, index=numeric_fields.index("gross_operational_mw"))

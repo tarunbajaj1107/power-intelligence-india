@@ -141,7 +141,37 @@ elif page == "Disclosure inbox":
         except Exception:
             st.caption("Discovery log is not readable yet.")
 
-elif page == "PDF extraction candidates":\n    st.subheader("PDF-extracted capacity candidates")\n    st.caption("Automatically extracted snippets with PDF page references. These are not verified capacity figures and are excluded from all peer totals.")\n    if CAPACITY_CANDIDATES.exists():\n        candidates = pd.read_csv(CAPACITY_CANDIDATES)\n        if not candidates.empty:\n            st.metric("Pending candidate snippets", len(candidates))\n            st.dataframe(candidates, use_container_width=True, hide_index=True, column_config={"document_url": st.column_config.LinkColumn("Source PDF", display_text="Open PDF")})\n            st.download_button("Download candidate review file", candidates.to_csv(index=False), "capacity_candidates.csv", "text/csv")\n        else:\n            st.info("No capacity-related text snippets have been extracted yet.")\n    else:\n        st.info("Candidate extraction file will be created after the next successful workflow run.")\n    if CAPACITY_EXTRACTION_LOG.exists():\n        st.json(json.loads(CAPACITY_EXTRACTION_LOG.read_text()))\n\nelif page == "Company comparison":
+elif page == "PDF extraction candidates":
+    st.subheader("PDF-extracted capacity candidates")
+    st.caption("Automated quality controls prioritise issuer-attributed disclosures and filter national statistics, projections, targets, bids and weakly attributed snippets. Every row remains unverified.")
+    if CAPACITY_CANDIDATES.exists():
+        candidates = pd.read_csv(CAPACITY_CANDIDATES)
+        if not candidates.empty:
+            if "qc_status" not in candidates.columns:
+                candidates["qc_status"] = "Review"
+                candidates["qc_reason"] = "Legacy candidate; quality controls not yet applied"
+                candidates["qc_score"] = 0
+            review = candidates[candidates["qc_status"].eq("Review")].copy()
+            filtered = candidates[candidates["qc_status"].eq("Filtered")].copy()
+            a, b, c = st.columns(3)
+            a.metric("Total extracted", len(candidates))
+            b.metric("Prioritised for review", len(review))
+            c.metric("Filtered by QC", len(filtered))
+            show_filtered = st.checkbox("Also show filtered candidates", value=False)
+            display = candidates if show_filtered else review
+            st.dataframe(display, use_container_width=True, hide_index=True, column_config={"document_url": st.column_config.LinkColumn("Source PDF", display_text="Open PDF")})
+            st.download_button("Download displayed candidates", display.to_csv(index=False), "capacity_candidates_review.csv", "text/csv")
+            if not filtered.empty:
+                with st.expander("Why candidates were filtered"):
+                    st.dataframe(filtered[["company", "document_title", "page_number", "candidate_mw", "qc_reason", "document_url"]], use_container_width=True, hide_index=True, column_config={"document_url": st.column_config.LinkColumn("Source PDF", display_text="Open PDF")})
+        else:
+            st.info("No capacity-related text snippets have been extracted yet.")
+    else:
+        st.info("Candidate extraction file will be created after the next successful workflow run.")
+    if CAPACITY_EXTRACTION_LOG.exists():
+        st.json(json.loads(CAPACITY_EXTRACTION_LOG.read_text()))
+
+elif page == "Company comparison":
     st.subheader("Peer comparison")
     names = st.multiselect("Select companies", df["company"].tolist(), default=df["company"].head(min(5, len(df))).tolist())
     metric = st.selectbox("Metric", numeric_fields, index=numeric_fields.index("gross_operational_mw"))

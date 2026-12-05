@@ -1,8 +1,11 @@
 {
-  "extracted_at": "2026-12-05T14:25:31.437609+00:00",
+  "extracted_at": "2026-12-05T14:34:27.306649+00:00",
   "documents_attempted": 3,
-  "new_candidates": 322,
-  "ocr_candidates": 0,
+  "new_candidates": 0,
+  "total_candidates": 322,
+  "review_queue": 90,
+  "filtered_candidates": 232,
+  "new_ocr_candidates": 0,
   "stale_links_removed": 1,
   "stale_urls": [
     "https://sjvn.nic.in/index.php/sites/default/files/2026-08/FINAL%20SJVN%20Annual%20Report%20%281-252%29_04.08.26%20PDF%20%28Compressed%29.pdf"
@@ -14,10 +17,19 @@
       "error": "HTTP 404: Not Found"
     }
   ],
+  "quality_controls": [
+    "exclude national/all-India statistics",
+    "exclude projections, targets and scenarios",
+    "exclude bids/tenders",
+    "flag implausible MW values",
+    "require issuer attribution in local snippet",
+    "flag unclear capacity stage",
+    "deduplicate by source/page/value/snippet"
+  ],
   "limits": {
     "max_pdf_mb": 100,
     "max_ocr_pages_per_pdf": 100,
     "ocr_dpi": 180
   },
-  "policy": "Candidates are unverified snippets. Never automatically promote to verified capacity."
+  "policy": "QC prioritises candidate review only. No candidate is automatically promoted to verified capacity."
 }

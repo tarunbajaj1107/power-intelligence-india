@@ -11,25 +11,29 @@ concurrency:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
           cache: pip
-      - name: Install dependencies
+      - name: Install OCR system dependency
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y tesseract-ocr
+      - name: Install Python dependencies
         run: pip install -r requirements.txt
       - name: Refresh market and financial indicators
         run: python src/collectors/refresh_data.py
       - name: Discover new official capacity disclosures
         run: python src/collectors/discover_capacity_sources.py
-      - name: Extract capacity candidates from discovered PDFs
+      - name: Extract capacity candidates from PDFs (text + OCR)
         run: python src/collectors/extract_capacity_candidates.py
       - name: Commit refreshed data and disclosure registry
         run: |
           git config user.name "power-intelligence-bot"
           git config user.email "actions@users.noreply.github.com"
           git add data/companies.csv data/observations.csv data/refresh_log.json data/capacity_source_registry.csv data/capacity_discovery_log.json data/capacity_candidates.csv data/capacity_extraction_log.json
-          git diff --cached --quiet || git commit -m "Automated market refresh and capacity disclosure discovery"
+          git diff --cached --quiet || git commit -m "Improve PDF capacity extraction with OCR and stale-link cleanup"
           git push

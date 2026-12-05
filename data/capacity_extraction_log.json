@@ -1,11 +1,11 @@
 {
-  "extracted_at": "2026-12-05T14:45:49.798589+00:00",
+  "extracted_at": "2026-12-05T14:56:28.680741+00:00",
   "documents_attempted": 3,
-  "new_candidates": 16,
+  "new_candidates": 0,
   "total_candidates": 338,
   "review_queue": 109,
   "filtered_candidates": 229,
-  "new_table_candidates": 16,
+  "new_table_candidates": 0,
   "new_ocr_candidates": 0,
   "stale_links_removed": 1,
   "stale_urls": [

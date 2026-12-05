@@ -12,6 +12,7 @@ DATA = ROOT / "data" / "companies.csv"
 LOG = ROOT / "data" / "refresh_log.json"
 HISTORY = ROOT / "data" / "observations.csv"
 CAPACITY = ROOT / "data" / "capacity_observations.csv"
+CAPACITY = ROOT / "data" / "capacity_observations.csv"
 
 @st.cache_data(ttl=300)
 def load_data():
@@ -27,10 +28,17 @@ def load_log():
 def load_capacity():
     if CAPACITY.exists():
         return pd.read_csv(CAPACITY)
+    return pd.DataFrame(columns=["company", "symbol", "project", "stage", "gross_mw", "reporting_date", "source_title", "source_url", "captured_at", "review_status", "notes"])
+
+@st.cache_data(ttl=300)
+def load_capacity():
+    if CAPACITY.exists():
+        return pd.read_csv(CAPACITY)
     return pd.DataFrame(columns=["company","symbol","project","stage","gross_mw","reporting_date","source_title","source_url","captured_at","review_status","notes"])
 
 df = load_data()
 log = load_log()
+cap = load_capacity()
 cap = load_capacity()
 st.title("⚡ India Power Intelligence")
 st.caption("Listed Indian power, generation, renewables, T&D, EPC and equipment peer tracker")
@@ -67,6 +75,12 @@ if not verified.empty and "review_status" in verified:
 else:
     verified = pd.DataFrame(columns=cap.columns)
 
+verified = cap.copy()
+if not verified.empty and "review_status" in verified.columns:
+    verified = verified[verified["review_status"].astype(str).str.lower().eq("verified")].copy()
+    verified["gross_mw"] = pd.to_numeric(verified["gross_mw"], errors="coerce")
+    verified = verified.dropna(subset=["gross_mw"])
+
 if page == "Market overview":
     st.subheader("Market overview")
     c1, c2, c3, c4 = st.columns(4)
@@ -100,6 +114,27 @@ elif page == "Capacity tracker":
     else:
         st.info("No capacity records are marked Verified yet. The tracker deliberately shows no estimated or invented MW figures.")
     st.markdown("**Capacity data workflow:** add one row per project and reporting stage to `data/capacity_observations.csv`. Include the disclosure URL and reporting date. Set `review_status` to `Verified` only after checking the source document.")
+
+elif page == "Capacity tracker":
+    st.subheader("Gross installed capacity (MW)")
+    st.caption("Full project capacity, without adjusting for ownership percentage. Operational, under-construction and awarded / signed-PPA capacity are separate.")
+    if not verified.empty:
+        stages = verified["stage"].astype(str).str.lower()
+        op = verified[stages.isin(["operational", "commissioned"])]
+        uc = verified[stages.isin(["under construction", "under_construction"])]
+        aw = verified[stages.isin(["awarded", "signed ppa", "signed_ppa"])]
+        a, b, c = st.columns(3)
+        a.metric("Verified operational MW", round(pd.to_numeric(op["gross_mw"], errors="coerce").sum(), 1))
+        b.metric("Verified under-construction MW", round(pd.to_numeric(uc["gross_mw"], errors="coerce").sum(), 1))
+        c.metric("Verified awarded / signed-PPA MW", round(pd.to_numeric(aw["gross_mw"], errors="coerce").sum(), 1))
+        if not op.empty:
+            totals = op.groupby("company", as_index=False)["gross_mw"].sum().sort_values("gross_mw", ascending=False)
+            st.plotly_chart(px.bar(totals, x="company", y="gross_mw", title="Gross operational capacity by company (MW)"), use_container_width=True)
+        st.dataframe(verified, use_container_width=True, hide_index=True)
+        st.download_button("Download verified capacity records", verified.to_csv(index=False), "verified_capacity.csv", "text/csv")
+    else:
+        st.info("No capacity records are marked Verified yet. No estimated or invented MW figures are displayed.")
+    st.caption("Records are maintained in data/capacity_observations.csv. Include project, stage, gross MW, reporting date and source URL. Mark Verified only after checking the disclosure.")
 
 elif page == "Company comparison":
     st.subheader("Peer comparison")

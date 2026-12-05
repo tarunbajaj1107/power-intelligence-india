@@ -1,4 +1,4 @@
-"""Extract capacity disclosures from PDF narrative text and tables.
+"""Extract capacity disclosures from PDF narrative text and tables.\n\nExtractor revision: table-aware-2026-12-05.
 
 Candidates are never promoted automatically to verified capacity.
 """

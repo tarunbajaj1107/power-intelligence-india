@@ -1,6 +1,6 @@
 # India Power Intelligence
 
-A public-facing Streamlit MVP for comparing listed Indian power-sector companies.
+A public-facing Streamlit dashboard for comparing listed Indian power-sector companies.
 
 ## Run locally
 ```bash
@@ -13,14 +13,18 @@ streamlit run app.py
 2. Deploy this GitHub repository.
 3. Select `app.py` as the app entry point.
 
-## Data quality
-The CSV is a starter universe only. Symbols, listing status, business classification and peer relevance must be validated before analytical use. Financial and capacity values are intentionally blank. Populate only from dated primary disclosures and retain source URLs and period ends.
+## Capacity methodology
+The primary capacity measure is **gross installed operational MW**: the full commissioned capacity of a project, without adjusting for the listed company's ownership percentage. Under-construction and awarded/signed-PPA capacity are shown separately and are never added to operational MW.
+
+Project-level capacity records belong in `data/capacity_observations.csv`. Each row must include a source URL, reporting date, project and stage. Only records marked `Verified` appear in capacity totals. Bids, tenders and unallocated development pipeline are excluded.
+
+The current capacity file is an empty schema, not a claim that any company has zero capacity. Capacity extraction from disclosures is not yet automated; do not mark a record Verified without checking the underlying company filing or investor presentation.
+
+## Financial data quality
+Financial and market indicators currently use Yahoo Finance as a secondary convenience feed. Validate them against company filings and exchange disclosures before investment use. Missing values should remain blank.
 
 ## Current scope
-- Market overview
-- Company comparison and CSV export
-- Company directory
-- CSV template download
-- Methodology and data dictionary
-
-Uploads in the current app are session-only. Persistent updates require committing an approved CSV to `data/companies.csv`.
+- Market overview and peer comparison
+- Gross capacity tracker with source-backed project-level audit trail
+- Company directory and data history
+- Methodology and CSV exports

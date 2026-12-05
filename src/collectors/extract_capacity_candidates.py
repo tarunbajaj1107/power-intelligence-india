@@ -59,7 +59,7 @@ def infer_scope(text):
 def infer_date(text, title):
     t=" ".join([title or "", text or ""])
     # Annual-report FY titles imply the financial year-end, recorded as title-derived.
-    fy=re.search(r"(?i)annual\\s+report.*?\\b(20\\d{2})[-–](\\d{2})\\b", title or "")
+    fy=re.search(r"(?i)annual\s+report.*?\b(20\d{2})[-–](\d{2})\b", title or "")
     if fy:
         start=int(fy.group(1)); end=int(fy.group(2))
         year=start+1 if end==(start+1)%100 else (2000+end)

@@ -25,7 +25,7 @@ FIELDS = ["company","symbol","document_title","document_url","page_number","matc
 MAX_PDF_BYTES = 100 * 1024 * 1024
 MAX_OCR_PAGES_PER_PDF = 100
 OCR_DPI = 180
-PATTERN = re.compile(r"(?i)(\\d[\\d,]*(?:\\.\\d+)?)\\s*(GWp?|MWp?|MW|GW)\\b")
+PATTERN = re.compile(r"(?i)(\d[\d,]*(?:\.\d+)?)\s*(GWp?|MWp?|MW|GW)\b")
 TERMS = re.compile(r"(?i)capacity|installed|operational|commissioned|under construction|under implementation|pipeline|generation|project")
 STAGE_TERMS = [
  (re.compile(r"(?i)under construction|under implementation|under execution"),"under construction"),

@@ -33,7 +33,8 @@ SOURCES = [
     {"company": "NTPC Green Energy", "symbol": "NTPCGREEN", "url": "https://www.ngel.in/investors"},
 ]
 
-KEYWORDS = ("annual report", "investor presentation", "investor update", "quarterly", "capacity", "results", "sustainability", "integrated report")
+KEYWORDS = ("annual report", "investor presentation", "investor update", "quarterly results", "capacity", "results", "integrated report")
+DOCUMENT_EXTENSIONS = (".pdf", ".xlsx", ".xls", ".pptx", ".ppt", ".docx", ".doc")
 FIELDS = ["company", "symbol", "source_page", "document_title", "document_url", "discovered_at", "review_status", "notes"]
 
 class Links(HTMLParser):
@@ -55,9 +56,11 @@ def fetch(url):
     return data, ctype
 
 def is_document(url, title):
+    # Only actual files enter the disclosure inbox; ignore ordinary HTML navigation links.
     p = urlparse(url).path.lower()
-    text = (url + " " + title).lower()
-    return p.endswith(".pdf") or any(k in text for k in KEYWORDS)
+    filename = Path(p).name.replace("%20", " ").lower()
+    text = (filename + " " + title).lower()
+    return p.endswith(DOCUMENT_EXTENSIONS) and any(k in text for k in KEYWORDS)
 
 def discover():
     now = datetime.now(timezone.utc).isoformat()
@@ -65,6 +68,7 @@ def discover():
     if REGISTRY.exists():
         with REGISTRY.open(newline="", encoding="utf-8") as f:
             existing = list(csv.DictReader(f))
+    existing = [r for r in existing if urlparse(r.get("document_url", "")).path.lower().endswith(DOCUMENT_EXTENSIONS)]
     seen = {r.get("document_url", "") for r in existing}
     added, errors = [], []
     for source in SOURCES:

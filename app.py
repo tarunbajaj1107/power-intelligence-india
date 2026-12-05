@@ -36,14 +36,14 @@ h1,h2,h3 {color:#102f56;}
 .ipi-tagline {font-size:15px;font-style:italic;color:#385879;margin-top:5px;letter-spacing:.2px;}
 .ipi-divider {height:48px;border-left:2px solid #d6e0ec;margin:0 4px;}
 .ipi-flag {margin-left:auto;font-size:27px;}
-.ipi-hero {position:relative;overflow:hidden;border-radius:16px;padding:30px 34px;color:#fff;background:linear-gradient(105deg,#0c3b70 0%,#155a99 52%,#173c62 100%);box-shadow:0 8px 24px rgba(13,54,96,.15);margin:0 0 24px 0;}
-.ipi-hero h2 {color:#fff;font-size:34px;margin:0 0 5px 0;font-weight:800;}
-.ipi-hero p {color:#e9f3ff;font-size:18px;margin:0 0 18px 0;}
-.ipi-pills {display:flex;gap:10px;flex-wrap:wrap;}
-.ipi-pill {background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:30px;padding:7px 13px;font-size:13px;font-weight:600;}
+.ipi-hero {position:relative;overflow:hidden;border-radius:13px;padding:15px 22px;color:#fff;background:linear-gradient(105deg,#0c3b70 0%,#155a99 52%,#173c62 100%);box-shadow:0 5px 16px rgba(13,54,96,.12);margin:0 0 14px 0;}
+.ipi-hero h2 {color:#fff;font-size:24px;margin:0 0 2px 0;font-weight:800;line-height:1.15;}
+.ipi-hero p {color:#e9f3ff;font-size:14px;margin:0 0 9px 0;}
+.ipi-pills {display:flex;gap:7px;flex-wrap:nowrap;align-items:center;overflow-x:auto;white-space:nowrap;}
+.ipi-pill {background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);border-radius:20px;padding:4px 9px;font-size:11px;font-weight:600;flex:0 0 auto;}
 .ipi-section {background:#fff;border:1px solid #e1eaf4;border-radius:13px;padding:13px 17px;margin:18px 0 10px 0;font-size:20px;font-weight:750;color:#132f52;}
 div.stButton>button {border-radius:9px;font-weight:600;}
-@media(max-width:700px){.ipi-name{font-size:21px}.ipi-header img{width:58px;height:58px}.ipi-divider{display:none}.ipi-tagline{font-size:12px}.ipi-hero h2{font-size:25px}}
+@media(max-width:700px){.ipi-hero{padding:12px 14px}.ipi-hero h2{font-size:20px}.ipi-hero p{font-size:12px}.ipi-pills{gap:5px}.ipi-pill{font-size:10px;padding:4px 7px}.ipi-name{font-size:21px}.ipi-header img{width:58px;height:58px}.ipi-divider{display:none}.ipi-tagline{font-size:12px}.ipi-hero h2{font-size:25px}}
 </style>
 """, unsafe_allow_html=True)
 st.markdown(f"""

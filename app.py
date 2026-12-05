@@ -87,13 +87,6 @@ if st.button("Refresh dashboard data"):
 
 st.caption("Listed Indian power, generation, renewables, T&D, EPC and equipment peer tracker")
 
-if log.get("refreshed_at"):
-    refreshed = datetime.fromisoformat(log["refreshed_at"].replace("Z", "+00:00"))
-    st.caption(f"Last automated financial/market refresh: {refreshed.strftime('%d %b %Y, %I:%M %p UTC')} | {log.get('observations_written', 0)} observations | {len(log.get('errors', []))} collection errors")
-else:
-    st.warning("No automated financial/market refresh log found yet.")
-
-st.warning("Financial and market figures use Yahoo Finance as a secondary source. Capacity figures below come from dated company disclosures or a SEBI-filed prospectus peer table; check source and reporting date before investment use.")
 
 # Only rows explicitly marked Verified enter capacity totals.
 verified = cap.copy()

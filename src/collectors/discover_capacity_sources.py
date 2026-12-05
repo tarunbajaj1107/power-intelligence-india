@@ -68,7 +68,7 @@ def discover():
     if REGISTRY.exists():
         with REGISTRY.open(newline="", encoding="utf-8") as f:
             existing = list(csv.DictReader(f))
-    existing = [r for r in existing if urlparse(r.get("document_url", "")).path.lower().endswith(DOCUMENT_EXTENSIONS)]
+    existing = [r for r in existing if is_document(r.get("document_url", ""), r.get("document_title", ""))]
     seen = {r.get("document_url", "") for r in existing}
     added, errors = [], []
     for source in SOURCES:

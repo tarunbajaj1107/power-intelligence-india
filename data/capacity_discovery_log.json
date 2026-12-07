@@ -1,11 +1,16 @@
 {
-  "discovered_at": "2026-12-05T14:55:24.522539+00:00",
+  "discovered_at": "2026-12-07T11:52:27.255226+00:00",
   "sources_checked": 11,
   "new_documents": 1,
   "errors": [
     {
       "company": "Adani Power",
       "url": "https://www.adanipower.com/investors",
+      "error": "HTTP Error 403: Forbidden"
+    },
+    {
+      "company": "Adani Green Energy",
+      "url": "https://www.adanigreenenergy.com/investors",
       "error": "HTTP Error 403: Forbidden"
     },
     {

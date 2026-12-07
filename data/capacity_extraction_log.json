@@ -1,5 +1,5 @@
 {
-  "extracted_at": "2026-12-05T14:56:28.680741+00:00",
+  "extracted_at": "2026-12-07T11:53:29.797596+00:00",
   "documents_attempted": 3,
   "new_candidates": 0,
   "total_candidates": 338,
@@ -12,6 +12,11 @@
     "https://sjvn.nic.in/index.php/sites/default/files/2026-08/FINAL%20SJVN%20Annual%20Report%20%281-252%29_04.08.26%20PDF%20%28Compressed%29.pdf"
   ],
   "errors": [
+    {
+      "company": "Adani Green Energy",
+      "url": "https://www.adanigreenenergy.com/-/media/project/greenenergy/corporate-announcement/general-meeting/votingresultsscrutiniserreportegm16112026.pdf",
+      "error": "HTTP 403: Forbidden"
+    },
     {
       "company": "SJVN",
       "url": "https://sjvn.nic.in/index.php/sites/default/files/2026-08/FINAL%20SJVN%20Annual%20Report%20%281-252%29_04.08.26%20PDF%20%28Compressed%29.pdf",

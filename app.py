@@ -26,7 +26,28 @@ html, body, [class*="css"] {font-family: Inter, sans-serif;}
 .stApp {background: #f5f8fc;}
 .block-container {padding-top: 1.2rem; padding-bottom: 2rem; max-width: 1500px;}
 [data-testid="stSidebar"] {background: linear-gradient(180deg,#f8fbff 0%,#edf3fa 100%); border-right:1px solid #dbe5f1;}
-[data-testid="stSidebar"] [data-testid="stRadio"] label {font-weight:600;}
+[data-testid="stSidebar"] [data-testid="stRadio"] > label {
+  color:#173b63; font-size:12px; font-weight:800; letter-spacing:1.2px;
+  text-transform:uppercase; margin:8px 0 12px 2px;
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] {gap:6px;}
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label {
+  background:rgba(255,255,255,.78); border:1px solid #e1eaf4;
+  border-radius:10px; padding:9px 11px; margin:0;
+  color:#284766; font-size:13px; font-weight:650;
+  transition:all .18s ease;
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:hover {
+  background:#e8f1fb; border-color:#a9c5e3; color:#0b477c;
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) {
+  background:linear-gradient(100deg,#103b68 0%,#176b91 100%);
+  border-color:#17618a; color:#ffffff;
+  box-shadow:0 3px 10px rgba(16,59,104,.16);
+}
+[data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label:has(input:checked) * {
+  color:#ffffff;
+}
 [data-testid="stMetric"] {background:#fff; border:1px solid #e2eaf4; padding:16px 18px; border-radius:14px; box-shadow:0 3px 12px rgba(18,59,104,.05);}
 [data-testid="stDataFrame"], [data-testid="stTable"] {border:1px solid #e1e9f3; border-radius:12px; overflow:hidden;}
 /* Premium table header styling */
@@ -127,7 +148,21 @@ else:
     df["capacity_as_of"] = pd.NA
 
 pages = ["Market overview", "Capacity tracker", "Disclosure inbox", "PDF extraction candidates", "Company comparison", "Company directory", "Data history", "Methodology"]
-page = st.sidebar.radio("Workspace", pages)
+page_icons = {
+    "Market overview": "▦",
+    "Capacity tracker": "⚡",
+    "Disclosure inbox": "▤",
+    "PDF extraction candidates": "▧",
+    "Company comparison": "⇄",
+    "Company directory": "◉",
+    "Data history": "◷",
+    "Methodology": "ⓘ",
+}
+page = st.sidebar.radio(
+    "✦  WORKSPACE",
+    pages,
+    format_func=lambda item: f"{page_icons[item]}   {item}",
+)
 
 numeric_fields = ["gross_operational_mw", "net_sales_cr", "ebitda_cr", "pat_cr", "gross_debt_cr", "net_debt_cr", "net_debt_ebitda", "market_cap_cr"]
 for col in numeric_fields:

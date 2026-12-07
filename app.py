@@ -176,7 +176,6 @@ if page == "Market overview":
         <span class="ipi-pill">✓ Installed Capacity</span>
         <span class="ipi-pill">✓ Financial Performance</span>
         <span class="ipi-pill">✓ Market Trends</span>
-        <span class="ipi-pill">✓ Investment Research</span>
       </div>
     </div>
     <div class="ipi-section">⚡ &nbsp; Latest Financial and Market Snapshot</div>

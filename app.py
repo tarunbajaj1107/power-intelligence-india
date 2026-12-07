@@ -185,11 +185,11 @@ if page == "Market overview":
             {"selector": "th.col_heading", "props": [
                 ("background", "linear-gradient(105deg, #0b315b 0%, #14558a 58%, #16834a 100%)"),
                 ("color", "#ffffff"), ("font-weight", "700"),
-                ("padding", "14px 12px"), ("text-align", "left"),
+                ("padding", "7px 10px"), ("line-height", "1.15"), ("text-align", "left"),
                 ("border-bottom", "3px solid #d6ad55"),
             ]},
             {"selector": "td", "props": [
-                ("padding", "11px 12px"), ("border-bottom", "1px solid #e5edf5"),
+                ("padding", "5px 10px"), ("line-height", "1.15"), ("border-bottom", "1px solid #e5edf5"),
                 ("color", "#18324f"), ("background-color", "#ffffff"),
             ]},
             {"selector": "tbody tr:nth-child(even) td", "props": [

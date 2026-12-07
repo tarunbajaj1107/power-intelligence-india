@@ -147,12 +147,10 @@ else:
     df["gross_operational_mw"] = pd.NA
     df["capacity_as_of"] = pd.NA
 
-pages = ["Market overview", "Capacity tracker", "Disclosure inbox", "PDF extraction candidates", "Company comparison", "Company directory", "Data history", "Methodology"]
+pages = ["Market overview", "Capacity tracker", "Company comparison", "Company directory", "Data history", "Methodology"]
 page_icons = {
     "Market overview": "▦",
     "Capacity tracker": "⚡",
-    "Disclosure inbox": "▤",
-    "PDF extraction candidates": "▧",
     "Company comparison": "⇄",
     "Company directory": "◉",
     "Data history": "◷",

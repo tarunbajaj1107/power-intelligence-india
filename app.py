@@ -34,6 +34,13 @@ html, body, [class*="css"] {font-family: Inter, sans-serif;}
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label > div:first-child {
   display:none !important;
 }
+[data-testid="stSidebar"] [data-testid="stRadio"] [data-baseweb="radio"] > div:first-child,
+[data-testid="stSidebar"] [data-testid="stRadio"] input[type="radio"] {
+  display:none !important;
+  visibility:hidden !important;
+  width:0 !important;
+  margin:0 !important;
+}
 [data-testid="stSidebar"] [data-testid="stRadio"] [role="radiogroup"] label {
   background:rgba(255,255,255,.78); border:1px solid #e1eaf4;
   border-radius:10px; padding:9px 11px; margin:0;

@@ -172,8 +172,19 @@ if page == "Market overview":
         "Net Debt / EBITDA (x)": st.column_config.NumberColumn("Net Debt / EBITDA (x)", format="%.2f"),
         "Market Cap (₹ Cr)": st.column_config.NumberColumn("Market Cap (₹ Cr)", format="%,.0f"),
     }
+    # Keep Streamlit's native sortable grid; apply a subtle colour to the header cells.
+    snapshot_styled = snapshot_display.style.set_table_styles([
+        {
+            "selector": "th.col_heading",
+            "props": [
+                ("background-color", "#163f68"),
+                ("color", "#ffffff"),
+                ("font-weight", "700"),
+            ],
+        }
+    ])
     st.dataframe(
-        snapshot_display,
+        snapshot_styled,
         use_container_width=True,
         hide_index=True,
         column_config=snapshot_config,

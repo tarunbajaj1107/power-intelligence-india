@@ -29,6 +29,20 @@ html, body, [class*="css"] {font-family: Inter, sans-serif;}
 [data-testid="stSidebar"] [data-testid="stRadio"] label {font-weight:600;}
 [data-testid="stMetric"] {background:#fff; border:1px solid #e2eaf4; padding:16px 18px; border-radius:14px; box-shadow:0 3px 12px rgba(18,59,104,.05);}
 [data-testid="stDataFrame"], [data-testid="stTable"] {border:1px solid #e1e9f3; border-radius:12px; overflow:hidden;}
+/* Premium table header styling */
+[data-testid="stDataFrame"] [role="columnheader"],
+[data-testid="stTable"] thead tr th {
+  background: linear-gradient(105deg,#0b315b 0%,#14558a 58%,#16834a 100%) !important;
+  color: #ffffff !important;
+  font-weight: 700 !important;
+  border-bottom: 2px solid #d6ad55 !important;
+  letter-spacing: .25px !important;
+}
+[data-testid="stDataFrame"] [role="columnheader"] *,
+[data-testid="stTable"] thead tr th * {
+  color: #ffffff !important;
+  font-weight: 700 !important;
+}
 h1,h2,h3 {color:#102f56;}
 .ipi-header {display:flex;align-items:center;gap:18px;background:#fff;border-bottom:4px solid #2386df;padding:10px 20px;border-radius:16px;margin:0 0 22px 0;box-shadow:0 4px 18px rgba(17,54,94,.07);}
 .ipi-header img {width:82px;height:82px;object-fit:contain;}

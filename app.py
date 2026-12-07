@@ -135,7 +135,25 @@ if page == "Market overview":
     <div class="ipi-section">⚡ &nbsp; Latest Financial and Market Snapshot</div>
     """, unsafe_allow_html=True)
     show_cols = ["company", "segment", "gross_operational_mw", "capacity_as_of", "net_sales_cr", "ebitda_cr", "pat_cr", "net_debt_cr", "net_debt_ebitda", "market_cap_cr", "data_status"]
-    st.dataframe(df[[c for c in show_cols if c in df.columns]], use_container_width=True, hide_index=True)
+    snapshot_column_config = {
+        "company": st.column_config.TextColumn("Company", help="Listed company name"),
+        "segment": st.column_config.TextColumn("Business Segment"),
+        "gross_operational_mw": st.column_config.NumberColumn("Operational Capacity (MW)", format="%,.0f"),
+        "capacity_as_of": st.column_config.TextColumn("Capacity As Of"),
+        "net_sales_cr": st.column_config.NumberColumn("Revenue (₹ Cr)", format="%,.0f"),
+        "ebitda_cr": st.column_config.NumberColumn("EBITDA (₹ Cr)", format="%,.0f"),
+        "pat_cr": st.column_config.NumberColumn("Net Profit (₹ Cr)", format="%,.0f"),
+        "net_debt_cr": st.column_config.NumberColumn("Net Debt (₹ Cr)", format="%,.0f"),
+        "net_debt_ebitda": st.column_config.NumberColumn("Net Debt / EBITDA (x)", format="%.2f"),
+        "market_cap_cr": st.column_config.NumberColumn("Market Cap (₹ Cr)", format="%,.0f"),
+        "data_status": st.column_config.TextColumn("Data Status"),
+    }
+    st.dataframe(
+        df[[c for c in show_cols if c in df.columns]],
+        use_container_width=True,
+        hide_index=True,
+        column_config={k: v for k, v in snapshot_column_config.items() if k in show_cols and k in df.columns},
+    )
     ready = df.dropna(subset=["market_cap_cr"])
     if not ready.empty:
         st.plotly_chart(px.bar(ready.sort_values("market_cap_cr", ascending=False), x="company", y="market_cap_cr", color="segment", title="Market capitalisation (₹ crore)"), use_container_width=True)

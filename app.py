@@ -65,7 +65,7 @@ with header_col:
     st.markdown(f"""
     <div class="ipi-header">
       <img src="data:image/svg+xml;base64,{LOGO_DATA}" alt="India Power Intelligence logo"/>
-      <div><div class="ipi-name">India Power Intelligence</div><div class="ipi-tagline">Data&nbsp; • &nbsp;Insights&nbsp; • &nbsp;Opportunities</div></div>
+      <div><div class="ipi-name">India Power Intelligence</div><div class="ipi-tagline">Data&nbsp; • &nbsp;Insights</div></div>
       <div class="ipi-flag">🇮🇳</div>
     </div>
     """, unsafe_allow_html=True)

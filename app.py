@@ -149,24 +149,62 @@ if page == "Market overview":
     <div class="ipi-section">⚡ &nbsp; Latest Financial and Market Snapshot</div>
     """, unsafe_allow_html=True)
     show_cols = ["company", "segment", "gross_operational_mw", "capacity_as_of", "net_sales_cr", "ebitda_cr", "pat_cr", "net_debt_cr", "net_debt_ebitda", "market_cap_cr", "data_status"]
-    snapshot_column_config = {
-        "company": st.column_config.TextColumn("Company", help="Listed company name"),
-        "segment": st.column_config.TextColumn("Business Segment"),
-        "gross_operational_mw": st.column_config.NumberColumn("Operational Capacity (MW)", format="%,.0f"),
-        "capacity_as_of": st.column_config.TextColumn("Capacity As Of"),
-        "net_sales_cr": st.column_config.NumberColumn("Revenue (₹ Cr)", format="%,.0f"),
-        "ebitda_cr": st.column_config.NumberColumn("EBITDA (₹ Cr)", format="%,.0f"),
-        "pat_cr": st.column_config.NumberColumn("Net Profit (₹ Cr)", format="%,.0f"),
-        "net_debt_cr": st.column_config.NumberColumn("Net Debt (₹ Cr)", format="%,.0f"),
-        "net_debt_ebitda": st.column_config.NumberColumn("Net Debt / EBITDA (x)", format="%.2f"),
-        "market_cap_cr": st.column_config.NumberColumn("Market Cap (₹ Cr)", format="%,.0f"),
-        "data_status": st.column_config.TextColumn("Data Status"),
+    snapshot_display = df[[c for c in show_cols if c in df.columns]].rename(columns={
+        "company": "Company",
+        "segment": "Business Segment",
+        "gross_operational_mw": "Operational Capacity (MW)",
+        "capacity_as_of": "Capacity As Of",
+        "net_sales_cr": "Revenue (₹ Cr)",
+        "ebitda_cr": "EBITDA (₹ Cr)",
+        "pat_cr": "Net Profit (₹ Cr)",
+        "net_debt_cr": "Net Debt (₹ Cr)",
+        "net_debt_ebitda": "Net Debt / EBITDA (x)",
+        "market_cap_cr": "Market Cap (₹ Cr)",
+        "data_status": "Data Status",
+    })
+    snapshot_formats = {
+        "Operational Capacity (MW)": "{:,.0f}",
+        "Revenue (₹ Cr)": "{:,.0f}",
+        "EBITDA (₹ Cr)": "{:,.0f}",
+        "Net Profit (₹ Cr)": "{:,.0f}",
+        "Net Debt (₹ Cr)": "{:,.0f}",
+        "Net Debt / EBITDA (x)": "{:.2f}",
+        "Market Cap (₹ Cr)": "{:,.0f}",
     }
-    st.dataframe(
-        df[[c for c in show_cols if c in df.columns]],
-        use_container_width=True,
-        hide_index=True,
-        column_config={k: v for k, v in snapshot_column_config.items() if k in show_cols and k in df.columns},
+    snapshot_styler = (
+        snapshot_display.style
+        .format(snapshot_formats, na_rep="—")
+        .hide(axis="index")
+        .set_table_attributes('class="ipi-snapshot-table"')
+        .set_table_styles([
+            {"selector": "table", "props": [
+                ("width", "100%"), ("border-collapse", "separate"),
+                ("border-spacing", "0"), ("font-family", "Inter, sans-serif"),
+                ("font-size", "13px"), ("white-space", "nowrap"),
+            ]},
+            {"selector": "th.col_heading", "props": [
+                ("background", "linear-gradient(105deg, #0b315b 0%, #14558a 58%, #16834a 100%)"),
+                ("color", "#ffffff"), ("font-weight", "700"),
+                ("padding", "14px 12px"), ("text-align", "left"),
+                ("border-bottom", "3px solid #d6ad55"),
+            ]},
+            {"selector": "td", "props": [
+                ("padding", "11px 12px"), ("border-bottom", "1px solid #e5edf5"),
+                ("color", "#18324f"), ("background-color", "#ffffff"),
+            ]},
+            {"selector": "tbody tr:nth-child(even) td", "props": [
+                ("background-color", "#f2f7fc"),
+            ]},
+            {"selector": "tbody tr:hover td", "props": [
+                ("background-color", "#e4f1fb"),
+            ]},
+        ])
+    )
+    st.markdown(
+        '<div style="width:100%;overflow-x:auto;border:1px solid #dce6f1;border-radius:12px;">'
+        + snapshot_styler.to_html()
+        + '</div>',
+        unsafe_allow_html=True,
     )
     ready = df.dropna(subset=["market_cap_cr"])
     if not ready.empty:

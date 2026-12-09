@@ -1,5 +1,5 @@
 {
-  "extracted_at": "2026-12-08T13:32:12.825540+00:00",
+  "extracted_at": "2026-12-09T15:13:42.910438+00:00",
   "documents_attempted": 3,
   "new_candidates": 0,
   "total_candidates": 338,
@@ -7,13 +7,15 @@
   "filtered_candidates": 229,
   "new_table_candidates": 0,
   "new_ocr_candidates": 0,
-  "stale_links_removed": 0,
-  "stale_urls": [],
+  "stale_links_removed": 1,
+  "stale_urls": [
+    "https://sjvn.nic.in/index.php/sites/default/files/2026-08/FINAL%20SJVN%20Annual%20Report%20%281-252%29_04.08.26%20PDF%20%28Compressed%29.pdf"
+  ],
   "errors": [
     {
       "company": "SJVN",
       "url": "https://sjvn.nic.in/index.php/sites/default/files/2026-08/FINAL%20SJVN%20Annual%20Report%20%281-252%29_04.08.26%20PDF%20%28Compressed%29.pdf",
-      "error": "HTTP 500: 500 Service unavailable (with message)"
+      "error": "HTTP 404: Not Found"
     }
   ],
   "quality_controls": [

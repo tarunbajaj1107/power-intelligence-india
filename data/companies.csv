@@ -1,25 +1,25 @@
 company,nse_symbol,segment,listing_status,operational_mw,net_sales_cr,ebitda_cr,pat_cr,gross_debt_cr,net_debt_cr,net_debt_ebitda,market_cap_cr,data_status,period_end,source_url
-Adani Green Energy,ADANIGREEN,Renewable IPP,Listed,,14207.0,13722.0,1874.0,115340.0,113481.0,8.27,195190.38,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/ADANIGREEN.NS/
-NTPC Green Energy,NTPCGREEN,Renewable IPP,Listed,,3610.94,3354.51,656.85,37742.12,36906.18,11.0,68522.91,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/NTPCGREEN.NS/
-ACME Solar Holdings,ACMESOLAR,Renewable IPP,Listed,,2788.88,2918.8,756.76,27596.44,23212.36,7.95,28236.36,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/ACMESOLAR.NS/
-JSW Energy,JSWENERGY,Diversified power,Listed,,20155.94,11756.65,2318.85,82546.99,78526.06,6.68,87672.95,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/JSWENERGY.NS/
-Tata Power,TATAPOWER,Diversified power,Listed,,67535.81,17824.99,4309.93,84237.02,82101.5,4.61,104088.19,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/TATAPOWER.NS/
-NTPC,NTPC,Diversified generation,Listed,,200544.36,66836.4,29725.75,279526.25,277066.39,4.15,304038.96,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/NTPC.NS/
-NHPC,NHPC,Hydro generation,Listed,,13327.12,7554.94,4324.24,57408.1,54657.06,7.23,78351.27,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/NHPC.NS/
-SJVN,SJVN,Hydro and renewable,Listed,,6217.14,4397.32,988.72,33691.57,33035.15,7.51,21169.81,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/SJVN.NS/
-NLC India,NLCINDIA,Thermal and renewable,Listed,,18934.61,7615.46,3924.43,28247.9,27597.29,3.62,31441.99,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/NLCINDIA.NS/
-Adani Power,ADANIPOWER,Thermal generation,Listed,,65015.1,28506.76,18221.8,63061.11,59163.82,2.08,365444.96,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/ADANIPOWER.NS/
-Torrent Power,TORNTPOWER,Diversified power,Listed,,31109.67,6298.69,2420.32,23387.24,23153.45,3.68,59314.48,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/TORNTPOWER.NS/
-CESC,CESC,Diversified power,Listed,,19193.0,4783.0,1549.0,22458.0,19694.0,4.12,16499.38,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/CESC.NS/
+Adani Green Energy,ADANIGREEN,Renewable IPP,Listed,,14207.0,13722.0,1874.0,115340.0,113481.0,8.27,190743.0,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/ADANIGREEN.NS/
+NTPC Green Energy,NTPCGREEN,Renewable IPP,Listed,,3610.94,3354.51,656.85,37742.12,36906.18,11.0,68421.79,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/NTPCGREEN.NS/
+ACME Solar Holdings,ACMESOLAR,Renewable IPP,Listed,,2788.88,2918.8,756.76,27596.44,23212.36,7.95,28416.57,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/ACMESOLAR.NS/
+JSW Energy,JSWENERGY,Diversified power,Listed,,20155.94,11756.65,2318.85,82546.99,78526.06,6.68,90504.96,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/JSWENERGY.NS/
+Tata Power,TATAPOWER,Diversified power,Listed,,67535.81,17824.99,4309.93,84237.02,82101.5,4.61,104902.99,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/TATAPOWER.NS/
+NTPC,NTPC,Diversified generation,Listed,,200544.36,66836.4,29725.75,279526.25,277066.39,4.15,308547.94,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/NTPC.NS/
+NHPC,NHPC,Hydro generation,Listed,,13327.12,7554.94,4324.24,57408.1,54657.06,7.23,77407.03,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/NHPC.NS/
+SJVN,SJVN,Hydro and renewable,Listed,,6217.14,4397.32,988.72,33691.57,33035.15,7.51,20820.05,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/SJVN.NS/
+NLC India,NLCINDIA,Thermal and renewable,Listed,,18934.61,7615.46,3924.43,28247.9,27597.29,3.62,31063.43,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/NLCINDIA.NS/
+Adani Power,ADANIPOWER,Thermal generation,Listed,,65015.1,28506.76,18221.8,63061.11,59163.82,2.08,363497.23,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/ADANIPOWER.NS/
+Torrent Power,TORNTPOWER,Diversified power,Listed,,31109.67,6298.69,2420.32,23387.24,23153.45,3.68,59672.26,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/TORNTPOWER.NS/
+CESC,CESC,Diversified power,Listed,,19193.0,4783.0,1549.0,22458.0,19694.0,4.12,16545.77,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/CESC.NS/
 KPI Green Energy,KPI GREEN,Renewable IPP,Listed,,,,,,,,,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/KPI GREEN.NS/
 Orient Green Power, GREENPOWER,Renewable IPP,Listed,,299.32,210.85,60.93,504.53,458.08,2.17,960.71,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/GREENPOWER.NS/
-Indowind Energy,INDOWIND,Renewable IPP,Listed,,35.44,9.55,-1.97,14.63,13.02,1.36,131.22,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/INDOWIND.NS/
-Inox Green Energy Services,INOXGREEN,Renewable services,Listed,,282.47,218.14,136.47,235.92,213.6,0.98,4812.0,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/INOXGREEN.NS/
-Gujarat Industries Power,GIPCL,Power generation,Listed,,1728.64,921.63,520.78,4156.26,3927.46,4.26,2348.26,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/GIPCL.NS/
-RattanIndia Power,RTNPOWER,Thermal generation,Listed,,3017.08,799.03,181.32,3734.93,3605.64,4.51,3447.61,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/RTNPOWER.NS/
+Indowind Energy,INDOWIND,Renewable IPP,Listed,,35.44,9.55,-1.97,14.63,13.02,1.36,129.61,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/INDOWIND.NS/
+Inox Green Energy Services,INOXGREEN,Renewable services,Listed,,282.47,218.14,136.47,235.92,213.6,0.98,4645.0,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/INOXGREEN.NS/
+Gujarat Industries Power,GIPCL,Power generation,Listed,,1728.64,921.63,520.78,4156.26,3927.46,4.26,2343.92,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/GIPCL.NS/
+RattanIndia Power,RTNPOWER,Thermal generation,Listed,,3017.08,799.03,181.32,3734.93,3605.64,4.51,3474.46,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/RTNPOWER.NS/
 Reliance Power,RPOWER,Power generation,Listed,,7546.46,2191.52,-374.08,13802.07,13263.98,6.05,6869.52,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/RPOWER.NS/
-Dilip Buildcon,DBL,Infrastructure / EPC,Listed,,9065.84,2572.5,1103.72,9702.03,9520.9,3.7,6262.25,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/DBL.NS/
-Kalpataru Projects International, KPIL,Power T&D / EPC,Listed,,27855.56,2519.17,1185.41,2974.51,1395.59,0.55,22540.27,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/KPIL.NS/
-KEC International,KEC,Power T&D / EPC,Listed,,22882.35,1448.9,422.61,6304.85,5989.38,4.13,8471.81,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/KEC.NS/
-Hitachi Energy India,POWERINDIA,Power equipment,Listed,,10098.55,1734.92,1204.52,83.66,-4389.0,-2.53,140625.81,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/POWERINDIA.NS/
-CG Power and Industrial Solutions,CGPOWER,Power equipment,Listed,,13699.46,2083.86,1375.37,168.93,-155.51,-0.07,126657.26,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/CGPOWER.NS/
+Dilip Buildcon,DBL,Infrastructure / EPC,Listed,,9065.84,2572.5,1103.72,9702.03,9520.9,3.7,6261.44,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/DBL.NS/
+Kalpataru Projects International, KPIL,Power T&D / EPC,Listed,,27855.56,2519.17,1185.41,2974.51,1395.59,0.55,22258.49,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/KPIL.NS/
+KEC International,KEC,Power T&D / EPC,Listed,,22882.35,1448.9,422.61,6304.85,5989.38,4.13,8293.46,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/KEC.NS/
+Hitachi Energy India,POWERINDIA,Power equipment,Listed,,10098.55,1734.92,1204.52,83.66,-4389.0,-2.53,135722.85,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/POWERINDIA.NS/
+CG Power and Industrial Solutions,CGPOWER,Power equipment,Listed,,13699.46,2083.86,1375.37,168.93,-155.51,-0.07,123695.24,Auto-refreshed; verify against filings,,https://finance.yahoo.com/quote/CGPOWER.NS/

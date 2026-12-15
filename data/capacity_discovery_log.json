@@ -1,5 +1,5 @@
 {
-  "discovered_at": "2026-12-14T17:48:55.571934+00:00",
+  "discovered_at": "2026-12-15T21:56:49.271223+00:00",
   "sources_checked": 11,
   "new_documents": 1,
   "errors": [
@@ -7,11 +7,6 @@
       "company": "Adani Power",
       "url": "https://www.adanipower.com/investors",
       "error": "HTTP Error 403: Forbidden"
-    },
-    {
-      "company": "Adani Green Energy",
-      "url": "https://www.adanigreenenergy.com/investors",
-      "error": "HTTP Error 502: Bad Gateway"
     },
     {
       "company": "JSW Energy",

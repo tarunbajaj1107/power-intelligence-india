@@ -1,8 +1,13 @@
 {
-  "discovered_at": "2026-12-18T08:36:13.217405+00:00",
+  "discovered_at": "2026-12-21T09:20:42.007807+00:00",
   "sources_checked": 11,
-  "new_documents": 1,
+  "new_documents": 0,
   "errors": [
+    {
+      "company": "SJVN",
+      "url": "https://sjvn.nic.in/index.php/en/annual-report-2025-2026",
+      "error": "HTTP Error 500: 500 Service unavailable (with message)"
+    },
     {
       "company": "Adani Power",
       "url": "https://www.adanipower.com/investors",
